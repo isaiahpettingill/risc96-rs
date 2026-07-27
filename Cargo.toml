@@ -1,0 +1,24 @@
+[package]
+name = "risc96-rs"
+version = "0.2.0"
+edition = "2024"
+authors = ["Isaiah Pettingill"]
+description = "Rust SDK for risc96 fantasy console cartridges"
+license = "MIT"
+repository = "https://codeberg.org/compu96/risc96-rs"
+homepage = "https://codeberg.org/compu96/risc96-rs"
+documentation = "https://docs.rs/risc96-rs"
+readme = "README.md"
+keywords = ["risc96", "fantasy-console", "riscv", "gamedev"]
+categories = ["embedded", "game-development", "no-std"]
+exclude = [".forgejo/**", "scripts/**"]
+
+[dependencies]
+
+[features]
+default = []
+
+# Experimental: permits freestanding `target_os = "none"` builds for custom
+# bare-metal targets. Non-RISC-V-32 targets use inert syscall stubs so the SDK
+# can be linked into platform-specific runtimes.
+experimental-freestanding = []

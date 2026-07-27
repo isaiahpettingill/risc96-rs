@@ -1,0 +1,36 @@
+name: CI
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+
+jobs:
+  check:
+    runs-on: docker
+    container: rust:1
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install cartridge target
+        run: rustup target add riscv32imac-unknown-none-elf
+      - name: Test host stubs
+        run: cargo test --locked
+      - name: Check cartridge target
+        run: cargo check --locked --target riscv32imac-unknown-none-elf
+      - name: Package crate
+        run: cargo package --locked
+
+  publish:
+    if: github.event_name == 'push'
+    needs: check
+    runs-on: docker
+    container: rust:1
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Publish if version incremented
+        env:
+          CRATES_IO_TOKEN: ${{ secrets.CRATES_IO_TOKEN }}
+          BEFORE_SHA: ${{ github.event.before }}
+        run: bash scripts/publish_crate_if_version_incremented.sh Cargo.toml
