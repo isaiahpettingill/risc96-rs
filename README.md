@@ -15,7 +15,7 @@ For unreleased SDK changes, depend on the Codeberg repository directly:
 
 ```toml
 [dependencies]
-risc96-rs = { git = "https://codeberg.org/compu96/risc96-rs" }
+risc96-rs = { git = "https://github.com/isaiahpettingill/risc96-rs" }
 ```
 
 ## Cartridge Target
